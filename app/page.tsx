@@ -112,12 +112,13 @@ interface ErrorMetrics {
    API CLIENT - ALL REAL DATA CONNECTIONS
 ============================================================================ */
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.intuitv.app'
 
 class AnalyticsAPIClient {
   private async fetch<T>(endpoint: string): Promise<T> {
     try {
-      const response = await fetch(`${API_URL}${endpoint}`)
+      const token = typeof window === 'undefined' ? null : localStorage.getItem('auth_token')
+      const response = await fetch(`${API_URL}${endpoint}`, {cache:'no-store', headers: token ? {Authorization: `Bearer ${token}`} : {}})
       if (!response.ok) {
         console.error(`API Error: ${endpoint} - ${response.statusText}`)
         throw new Error(response.statusText)
@@ -353,6 +354,7 @@ return (
           </h1>
         </a>
 
+          <a href="/account-sessions" className="text-white underline">My measured watch sessions</a>
           {/* Right: Search + Actions */}
           <div className="flex items-center gap-2 sm:gap-3 flex-1 sm:flex-none justify-end min-w-0">
             <div className="relative flex-1 sm:flex-none min-w-0">

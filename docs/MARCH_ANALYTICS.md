@@ -1,0 +1,2 @@
+# March analytics
+The new account-sessions page reads measured authenticated playback from the platform. Unavailable data is visibly distinguished from zero. The API gateway must validate the browser token and forward the verified identity to the private platform service. Global aggregates, content/region rollups, consent, retention, load testing and GPU telemetry require further deployment and validation.
