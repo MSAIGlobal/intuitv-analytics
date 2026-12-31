@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: { cpus: 1 },
   reactStrictMode: true,
   swcMinify: true,
 
