@@ -19,8 +19,13 @@ RUN npm run build
 FROM nginxinc/nginx-unprivileged:1.28-alpine AS runtime
 ARG SOURCE_VERSION=unknown
 LABEL org.opencontainers.image.revision=$SOURCE_VERSION
-COPY deploy/msai-host-nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chmod=0644 deploy/msai-host-nginx-main.conf /etc/nginx/nginx.conf
+COPY --chmod=0644 deploy/msai-host-nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/out /usr/share/nginx/html
 EXPOSE 3000
-USER 101
+USER 101:101
+# Validate the exact runtime as the unprivileged UID during native build.
+RUN nginx -t && test -r /usr/share/nginx/html/index.html
+ENTRYPOINT ["nginx", "-g", "daemon off;"]
+CMD []
 HEALTHCHECK --interval=30s --timeout=5s CMD wget -q -O /dev/null http://127.0.0.1:3000/health || exit 1
